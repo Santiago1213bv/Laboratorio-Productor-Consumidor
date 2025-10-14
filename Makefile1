@@ -1,0 +1,28 @@
+#*******************************************************
+#   Makefile - Comunicación entre procesos con FIFO
+#   Autor: Santiago Bautista Velásquez
+#   Materia: Sistemas Operativos
+#   Fecha: 14/10/2025
+#*******************************************************
+
+# Compilador y banderas
+GCC = gcc
+CFLAGS = -Wall -g
+
+# Programas a generar
+PROGRAMAS = cliente servidor
+
+# Regla por defecto: compila ambos programas
+all: $(PROGRAMAS)
+
+# Compilación del cliente
+cliente: cliente.c
+	$(GCC) $(CFLAGS) $< -o $@
+
+# Compilación del servidor
+servidor: servidor.c
+	$(GCC) $(CFLAGS) $< -o $@
+
+# Limpieza de archivos generados
+clean:
+	rm -f $(PROGRAMAS)
